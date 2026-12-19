@@ -166,6 +166,8 @@ dependencies {
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
+    // Workaround: Hilt cannot read Kotlin 2.5 metadata yet (google/dagger#5415)
+    ksp(libs.kotlin.metadata.jvm)
 
     testImplementation(libs.junit)
 }
